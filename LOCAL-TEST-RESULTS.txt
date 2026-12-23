@@ -1,0 +1,30 @@
+BriefReady local setup validation
+================================
+
+Deployment mode: LOCAL ONLY (no Render, no Supabase, no cloud hosting)
+Database: SQLite at backend/briefready.db (created automatically on first launch)
+Local URL: http://localhost:8000
+Phone URL: http://<your-laptop-Wi-Fi-IP>:8000 (same Wi-Fi; Windows firewall rule may be needed)
+Launcher: start.bat (Windows)
+
+Checks performed in the validation environment:
+- Archive extraction and project structure inspection: passed
+- Existing frontend production build present: passed
+- Backend automated suite: 57 passed
+- HTTP end-to-end smoke test: 18 checks passed, including health, frontend, deep links,
+  account registration, login, project analysis, clarification, dashboard, brief generation,
+  PDF export, scope comparison, client share/review/approval, and TXT upload.
+- Browser automation: not completed; the execution environment blocked Chromium navigation.
+
+Environment limitations:
+- The validation environment could not reach the Python or npm package registries.
+- The bcrypt wheel was therefore unavailable. The 57-test and HTTP checks used a temporary,
+  test-only password-hashing shim outside this project folder. That shim is NOT included.
+- On the user's Windows laptop, start.bat creates backend/.venv and installs the real packages
+  from backend/requirements-dev.txt, including bcrypt. Internet access is required on first run.
+- The frontend production bundle is already included, so Node.js/npm is not needed to run it.
+
+Important:
+- The app has not been started on the user's laptop, and mobile Wi-Fi access cannot be
+  confirmed until start.bat is run on that laptop and its Windows firewall allows port 8000.
+- No cloud deployment or public internet URL is configured or required.

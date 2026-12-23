@@ -1,0 +1,1 @@
+Build a modern e-commerce website quickly. We need around 20 product pages. Payment should go through Stripe. The client will provide the product photos. Budget: $4,500. Launch within 10 days. The marketing team wants the site live next month. Acceptance criteria: checkout works end to end.

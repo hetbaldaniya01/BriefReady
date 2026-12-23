@@ -1,0 +1,41 @@
+BRIEFREADY - RUN IT ON YOUR WINDOWS LAPTOP
+==========================================
+
+WHERE TO KEEP IT
+  Put the BriefReady folder in a permanent place, for example C:\BriefReady.
+  Your accounts and projects are saved inside this folder (backend\briefready.db).
+  Do not move the folder while the site is running.
+
+ONE-TIME SETUP
+  1. Install Python 3.12 or 3.13 from https://www.python.org/downloads/
+     (any version from 3.10 up works, but 3.12 and 3.13 are the best tested)
+     On the first installer screen, tick "Add python.exe to PATH".
+  2. Only if you want to use your phone: double-click allow-mobile-access.bat
+     and click Yes on the administrator prompt.
+     Also check that your Wi-Fi is a Private network (Windows Settings > Network).
+
+START THE SITE (every time you switch on the laptop)
+  Double-click start.bat.
+  - Windows may ask whether to allow Python through the firewall. Tick
+    "Private networks" and click "Allow access". Without this, phones cannot connect.
+  - The first run installs what is needed. It can take a few minutes.
+  - Later runs start in a few seconds.
+  - Your browser opens http://localhost:8000 by itself.
+  - On your phone (same Wi-Fi), open the "On your phone" address shown in the window.
+
+STOP THE SITE
+  Either double-click stop.bat, or click the BriefReady window and press Ctrl+C.
+  If Windows asks "Terminate batch job (Y/N)?", press Y.
+
+TEST THE SITE
+  Double-click test.bat. It runs the automated tests and an end-to-end check on a
+  temporary database, so your real data is not touched.
+
+IF SOMETHING GOES WRONG
+  - Read the last messages in the window. They say what to fix.
+  - "Port 8000 is used by another program": run stop.bat, then start.bat again.
+  - Blank page or missing website: check that the frontend\dist folder is present.
+  - Phone cannot connect: run allow-mobile-access.bat, and check the Wi-Fi is Private.
+
+KEEP PRIVATE
+  backend\.env contains the sign-in key. Do not share it.

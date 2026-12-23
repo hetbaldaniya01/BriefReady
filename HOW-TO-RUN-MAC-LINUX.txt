@@ -1,0 +1,41 @@
+BRIEFREADY - RUN IT ON A MAC OR LINUX COMPUTER
+==============================================
+
+WHERE TO KEEP IT
+  Put the BriefReady folder in a permanent place, for example your home folder.
+  Your accounts and projects are saved inside it (backend/briefready.db).
+  Do not move the folder while the site is running.
+
+ONE-TIME SETUP
+  1. Install Python 3.10 or newer.
+     Mac:            https://www.python.org/downloads/   (or: brew install python@3.12)
+     Ubuntu/Debian:  sudo apt install python3 python3-venv
+  2. Make the scripts runnable, if they are not already:
+         chmod +x *.sh *.command
+  3. Mac only: the first time you double-click a .command file, macOS may refuse
+     because it was downloaded. Right-click the file, choose Open, then click Open.
+
+START THE SITE (every time)
+  Mac:    double-click start.command
+  Linux:  ./start.sh
+  The first run installs what is needed (a few minutes). Later runs start in seconds.
+  Your browser opens http://localhost:8000 by itself.
+  If the firewall asks whether Python may accept incoming connections, click Allow.
+  On your phone (same Wi-Fi), open the "On your phone" address shown in the window.
+
+STOP THE SITE
+  Mac:    double-click stop.command
+  Linux:  ./stop.sh
+  Or press Ctrl+C in the window where BriefReady is running.
+
+TEST THE SITE
+  Mac:    double-click test.command
+  Linux:  ./test.sh
+  The tests use a temporary database, so your real data is not touched.
+
+IF SOMETHING GOES WRONG
+  - Read the last messages in the window. They say what to fix.
+  - "Python 3.10 or newer is needed": install Python (see step 1), then try again.
+  - "Port 8000 is used by another program": stop the site, then start it again.
+  - Ubuntu/Debian: "Could not create the virtual environment": sudo apt install python3-venv
+  - Phone cannot connect: check the firewall allows Python, and that the phone is on the same Wi-Fi.
